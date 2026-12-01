@@ -13,7 +13,7 @@ Windows PC over a USB cable. No app store, nothing to type on the phone.
 **Use at your own risk** - read the [Disclaimer](#disclaimer) before installing.
 
 Needs: an Android 6 or newer phone with a 64-bit (arm64) processor, a Windows PC,
-a USB cable, and a Mercatura node you run yourself on the same network.
+a USB cable, and a Mercatura Core v1.0.0 node (mainnet) you run yourself on the same network.
 
 ## Download
 
@@ -42,15 +42,15 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.5.9d.apk
+       MercaMiner-0.6.0.apk
        phone-settings.txt
        README.txt
        COPYING
    ```
 
-3. **Fill in `phone-settings.txt`** (open with Notepad): your `tmca1...` wallet
+3. **Fill in `phone-settings.txt`** (open with Notepad): your `mca1...` wallet
    address, your node's address (the PC/VM IP on your network, for example
-   `http://192.168.1.50:27775`, never `127.0.0.1`), and the RPC user and password
+   `http://192.168.1.50:27776`, never `127.0.0.1`), and the RPC user and password
    from your node's `mercatura.conf`. Keep this file private, because it holds
    your RPC password.
 
@@ -70,7 +70,7 @@ You can unplug the phone afterwards. To change settings later, edit
 
 In `mercatura.conf` on the node: `server=1`, `rpcbind=0.0.0.0`,
 `rpcallowip=192.168.1.0/24` (your network), plus `rpcuser`/`rpcpassword`.
-If the node runs in a VirtualBox VM, forward the RPC port (testnet 27775) and
+If the node runs in a VirtualBox VM, forward the RPC port (mainnet 27776, testnet 27775) and
 allow it through the PC firewall for your private network. Never expose RPC to
 the internet.
 
@@ -84,7 +84,7 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.5.9d.zip
+Get-FileHash .\MercaMiner-Mobile-0.6.0.zip
 ```
 
 ## Disclaimer
