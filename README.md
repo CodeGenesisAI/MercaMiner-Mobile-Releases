@@ -3,7 +3,7 @@
 Mine **Mercatura (MCA)** on an Android phone. One app, installed once from a
 Windows PC over a USB cable. No app store, nothing to type on the phone.
 
-- MercaHash V2 solo mining straight to your own Mercatura node
+- Mine on a stratum mining pool, or solo straight to your own Mercatura node
 - Live hashrate, battery temperature, CPU speed and charge on screen
 - Overheating protection on by default: pauses at 45 C battery (limit 40 C,
   adjustable, never above 50 C), pauses below 20% battery when unplugged
@@ -13,7 +13,8 @@ Windows PC over a USB cable. No app store, nothing to type on the phone.
 **Use at your own risk** - read the [Disclaimer](#disclaimer) before installing.
 
 Needs: an Android 6 or newer phone with a 64-bit (arm64) processor, a Windows PC,
-a USB cable, and a Mercatura Core v1.0.0 node (mainnet) you run yourself on the same network.
+a USB cable, and either a mining pool's stratum address or a Mercatura Core v1.0.0
+node (mainnet) you run yourself on the same network.
 
 ## Download
 
@@ -42,13 +43,17 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.6.0.apk
+       MercaMiner-0.7.0.apk
        phone-settings.txt
        README.txt
        COPYING
    ```
 
-3. **Fill in `phone-settings.txt`** (open with Notepad): your `mca1...` wallet
+3. **Fill in `phone-settings.txt`** (open with Notepad). For a **pool**: `mode = pool`,
+   your `mca1...` wallet, and the pool's address such as
+   `stratum+tcp://na.rplant.xyz:7072` (password usually `x`; some pools use it for
+   settings, so check the pool's connect page). For **solo on your own node**:
+   `mode = node`, your `mca1...` wallet
    address, your node's address (the PC/VM IP on your network, for example
    `http://192.168.1.50:27776`, never `127.0.0.1`), and the RPC user and password
    from your node's `mercatura.conf`. Keep this file private, because it holds
@@ -66,7 +71,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
 You can unplug the phone afterwards. To change settings later, edit
 `phone-settings.txt` and run `install-app.bat` again.
 
-## Your node must accept phones
+## Solo mining: your node must accept phones
 
 In `mercatura.conf` on the node: `server=1`, `rpcbind=0.0.0.0`,
 `rpcallowip=192.168.1.0/24` (your network), plus `rpcuser`/`rpcpassword`.
@@ -84,7 +89,7 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.6.0.zip
+Get-FileHash .\MercaMiner-Mobile-0.7.0.zip
 ```
 
 ## Disclaimer
