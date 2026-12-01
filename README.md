@@ -43,7 +43,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.7.0.apk
+       MercaMiner-0.7.1.apk
        phone-settings.txt
        README.txt
        COPYING
@@ -51,7 +51,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
 
 3. **Fill in `phone-settings.txt`** (open with Notepad). For a **pool**: `mode = pool`,
    your `mca1...` wallet, and the pool's address such as
-   `stratum+tcp://na.rplant.xyz:7072` (password usually `x`; some pools use it for
+   `stratum+tcp://na.rplant.xyz:7072`, or `stratum+ssl://...` for an encrypted port (password usually `x`; some pools use it for
    settings, so check the pool's connect page). For **solo on your own node**:
    `mode = node`, your `mca1...` wallet
    address, your node's address (the PC/VM IP on your network, for example
@@ -89,7 +89,7 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.7.0.zip
+Get-FileHash .\MercaMiner-Mobile-0.7.1.zip
 ```
 
 ## Disclaimer
