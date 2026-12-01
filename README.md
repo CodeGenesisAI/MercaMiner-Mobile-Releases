@@ -10,6 +10,8 @@ Windows PC over a USB cable. No app store, nothing to type on the phone.
 - Keeps mining with the screen off; starts again after the phone restarts
 - Dev fee: 2.5% of mining time
 
+**Use at your own risk** - read the [Disclaimer](#disclaimer) before installing.
+
 Needs: an Android 6 or newer phone with a 64-bit (arm64) processor, a Windows PC,
 a USB cable, and a Mercatura node you run yourself on the same network.
 
@@ -40,7 +42,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.5.9c.apk
+       MercaMiner-0.5.9d.apk
        phone-settings.txt
        README.txt
        COPYING
@@ -82,8 +84,18 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.5.9c.zip
+Get-FileHash .\MercaMiner-Mobile-0.5.9d.zip
 ```
+
+## Disclaimer
+
+Use at your own risk. MercaMiner Mobile is provided "as is", without warranty of any kind, express or implied. By downloading, installing, or running this software you accept full responsibility for any outcome.
+
+Phone mining pushes hardware hard. This software runs your phone's processor at full load for long periods, usually while the phone is charging. That carries real risk of damage to or failure of phones, batteries, chargers, or cables, battery swelling or shortened battery life, overheating, electrical fault, increased power costs, or fire. Do not leave mining phones covered, stacked, in direct sun, or on or near anything flammable. You are solely responsible for your phones, chargers, cooling, placement, temperature limits, and thread settings. The temperature, battery, and safety limits in this software are conveniences, not guarantees.
+
+To the maximum extent permitted by law, the author(s) and contributors (including CodeGenesisAI) accept no liability for any damage, loss, cost, or injury — direct, indirect, incidental, or consequential — arising from the use, misuse, or inability to use this software, including hardware damage, data loss, downtime, lost or unrecoverable coins, or lost revenue.
+
+Cryptocurrency mining may be regulated or restricted where you live, and mining rewards (including any testnet or mainnet coins) may have no value. Mining may also void your phone's warranty or break the rules of your carrier, employer, or device owner. Ensuring your use is lawful and that your setup is safe is entirely up to you.
 
 ## License
 
