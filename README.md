@@ -42,7 +42,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.8.1.apk
+       MercaMiner-0.8.2.apk
        phone-settings.txt
        README.txt
        COPYING
@@ -75,7 +75,7 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.8.1.zip
+Get-FileHash .\MercaMiner-Mobile-0.8.2.zip
 ```
 
 ## Disclaimer
