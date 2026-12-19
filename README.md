@@ -129,6 +129,26 @@ Notes:
 Got a different phone? Open an issue with the model, chip, thread count and
 the sustained H/s and we'll add it to the table.
 
+### Rough estimates (not measured)
+
+**These are guesses, not test results.** Only the budget row above is real.
+The numbers below are scaled from that one measurement by CPU type and clock,
+so treat them as "which ballpark", not a spec — real figures can easily be
+40% off, especially the sustained column, which depends heavily on how hot
+the phone gets. MercaHash V2 leans on memory as much as the CPU (each thread
+works a 16 MiB buffer), so faster memory (newer LPDDR) helps, and flagships
+with many fast cores often run short of memory bandwidth and throttle hardest.
+
+| Tier | Example chips | Rough peak | Likely sustained (no cooling) |
+|------|---------------|------------|-------------------------------|
+| Budget *(measured)* | Helio P22/P35, Snapdragon 4xx (8× A53) | ~120 H/s | ~100–116 H/s |
+| Low–mid | Helio G35/G85, Snapdragon 665/680 (A53/A55) | ~130–200 H/s | ~110–170 H/s |
+| Mid | Snapdragon 7xx, Dimensity 700–900 (A78+A55) | ~300–550 H/s | ~200–400 H/s |
+| Flagship | Snapdragon 8-gen, Dimensity 9000+ (X/A7x) | ~700–1300 H/s | often about half of peak |
+
+Confidence drops down the table: the low–mid row is a fair guess; the mid and
+flagship rows are loose. Measured reports replace these as they come in.
+
 ## Uninstall
 
 Phone: long-press the MercaMiner icon > App info > Uninstall.
