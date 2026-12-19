@@ -8,7 +8,7 @@ Windows PC over a USB cable. No app store, nothing to type on the phone.
 - Overheating protection on by default: pauses at 45 C battery (limit 40 C,
   adjustable, never above 50 C), pauses below 20% battery when unplugged
 - Keeps mining with the screen off; starts again after the phone restarts
-- Dev fee: 2.5% of mining time
+- Dev fee: 1% of mining time
 
 **Use at your own risk** - read the [Disclaimer](#disclaimer) before installing.
 
@@ -42,7 +42,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.8.3.apk
+       MercaMiner-0.8.4.apk
        phone-settings.txt
        README.txt
        COPYING
@@ -75,7 +75,7 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.8.3.zip
+Get-FileHash .\MercaMiner-Mobile-0.8.4.zip
 ```
 
 ## Disclaimer
