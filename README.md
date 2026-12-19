@@ -65,6 +65,41 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
 You can unplug the phone afterwards. To change settings later, edit
 `phone-settings.txt` and run `install-app.bat` again.
 
+## Watch the live hashrate
+
+The app shows the current hashrate on its main screen. To watch it from the
+PC instead — handy for a phone running with its screen off, or several
+phones — use **`hashrate.bat`**, included in the download:
+
+1. Make sure the phone has **app v0.8.5 or newer** installed and mining
+   (older versions don't report to the PC).
+2. Keep `adb.exe`, `AdbWinApi.dll` and `AdbWinUsbApi.dll` in the same folder
+   as `hashrate.bat` (the same files `install-app.bat` needs).
+3. Plug the phone in with USB debugging on, then double-click
+   **`hashrate.bat`**.
+
+It streams the miner's status as the app reports it, about every 15 seconds:
+
+```
+20:20:52  MINING   103.06 H/s  |  6 threads  |  accepted 2, stale 0, rejected 0  |  up 00:01:15
+20:20:52  DEVICE   battery 40.4 C  |  cores 1779/2001, 1102/1500 MHz (throttled)  |  power: plugged in
+20:21:07  GUARD    battery limit 45 C (pause at 50 C)  |  pause below 5% unplugged
+```
+
+Leave it running and press **Ctrl+C** to stop. The `MINING` line is your
+hashrate; the `DEVICE` line shows battery temperature and CPU clocks (a
+`(throttled)` tag or clocks well below the maximum mean the phone is hot and
+slowing itself down); `GUARD`/`TUNE` lines show the safety limits and
+auto-tune progress.
+
+With several phones plugged in at once, point `hashrate.bat` at one by
+device serial:
+
+```
+adb.exe devices                       (lists the serials)
+adb.exe -s SERIAL logcat -s MercaMiner:I
+```
+
 ## Hashrates
 
 MercaHash V2 is a CPU algorithm, so a phone's hashrate depends on its
@@ -85,8 +120,9 @@ Notes:
   BLU View 3, 6 threads held ~103 H/s steady where 8 threads sagged toward
   ~68 H/s once hot. Turn on **Auto-tune threads** to let the app find the
   best count on its own.
-- The app shows the live rate on its main screen. From a plugged-in phone
-  you can also stream it to a PC with `hashrate.bat` in the download.
+- The app shows the live rate on its main screen; from a plugged-in phone
+  you can also read it on the PC (see [Watch the live
+  hashrate](#watch-the-live-hashrate) above).
 - These are solo-equivalent raw hashrates; what a pool credits you depends
   on the pool.
 
