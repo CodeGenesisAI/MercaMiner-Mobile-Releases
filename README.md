@@ -42,7 +42,7 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
        AdbWinApi.dll
        AdbWinUsbApi.dll
        install-app.bat
-       MercaMiner-0.8.4.apk
+       MercaMiner-0.8.6.apk
        phone-settings.txt
        README.txt
        COPYING
@@ -65,6 +65,34 @@ Get **MercaMiner-Mobile-&lt;version&gt;.zip** from the
 You can unplug the phone afterwards. To change settings later, edit
 `phone-settings.txt` and run `install-app.bat` again.
 
+## Hashrates
+
+MercaHash V2 is a CPU algorithm, so a phone's hashrate depends on its
+processor and, just as much, on how well it sheds heat. Phones throttle
+their own CPU clocks when they get warm, so the **sustained** rate once the
+phone is hot is lower than the first-minute peak. Keep phones cool (out of
+the case, standing up, with airflow or a small fan) for the best numbers.
+
+Measured so far:
+
+| Phone | Chip (cores) | Cool peak | Sustained (warm) | Threads |
+|-------|--------------|-----------|------------------|---------|
+| BLU View 3 (B140DL) | MediaTek Helio P22/P35, 8× Cortex-A53 | ~121 H/s | ~100–116 H/s | 6–8 |
+
+Notes:
+- On a phone that throttles hard, **fewer threads can give a higher
+  sustained rate** — the chip stays cooler and holds higher clocks. On the
+  BLU View 3, 6 threads held ~103 H/s steady where 8 threads sagged toward
+  ~68 H/s once hot. Turn on **Auto-tune threads** to let the app find the
+  best count on its own.
+- The app shows the live rate on its main screen. From a plugged-in phone
+  you can also stream it to a PC with `hashrate.bat` in the download.
+- These are solo-equivalent raw hashrates; what a pool credits you depends
+  on the pool.
+
+Got a different phone? Open an issue with the model, chip, thread count and
+the sustained H/s and we'll add it to the table.
+
 ## Uninstall
 
 Phone: long-press the MercaMiner icon > App info > Uninstall.
@@ -75,7 +103,7 @@ Or from the folder: `adb.exe uninstall com.codegenesis.mercaminer`
 Each release lists SHA-256 checksums. In PowerShell:
 
 ```
-Get-FileHash .\MercaMiner-Mobile-0.8.4.zip
+Get-FileHash .\MercaMiner-Mobile-0.8.6.zip
 ```
 
 ## Disclaimer
